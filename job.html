@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+  <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Noto+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet" />
+  <title>Job Sequencing Visualization</title>
+  <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="logic.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#20df6c",
+            "background-light": "#f6f8f7",
+            "background-dark": "#112117",
+          },
+          fontFamily: {
+            display: ["Space Grotesk"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+  <div class="flex flex-col min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white">Job Sequencing</h1>
+         <button onclick="window.location.href='understanding.html'" 
+  class="p-2 rounded-full text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700">
+  <span class="material-symbols-outlined">help</span>
+</button>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow container mx-auto px-4 py-6">
+      <div class="space-y-8">
+
+        <!-- ALGORITHM EXPLANATION -->
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Algorithm Explanation</h2>
+          <p class="text-gray-600 dark:text-gray-400">
+            The Job Sequencing algorithm aims to maximize profit by scheduling jobs within their deadlines.
+            It prioritizes jobs with higher profits and schedules them in available slots before their deadlines.
+            This visualization helps compare the greedy approach with the global optimum.
+          </p>
+        </div>
+
+        <!-- JOB INPUT -->
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Job Input</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-2">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Job ID</span>
+              <input id="jobId" class="form-input w-full rounded-lg border-primary/30 bg-background-light dark:bg-background-dark focus:border-primary focus:ring-primary/50 text-gray-900 dark:text-white" placeholder="A" />
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Profit</span>
+              <input id="profit" type="number" class="form-input w-full rounded-lg border-primary/30 bg-background-light dark:bg-background-dark focus:border-primary focus:ring-primary/50 text-gray-900 dark:text-white" placeholder="100" />
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Deadline</span>
+              <input id="deadline" type="number" class="form-input w-full rounded-lg border-primary/30 bg-background-light dark:bg-background-dark focus:border-primary focus:ring-primary/50 text-gray-900 dark:text-white" placeholder="2" />
+            </label>
+          </div>
+
+          <div class="flex gap-4 justify-end mt-4">
+            <button onclick="addJob()" class="bg-primary text-background-dark font-bold py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">Add Job</button>
+            <button onclick="generateJobs()" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">Generate Jobs</button>
+            <button onclick="runGreedy()" class="bg-green-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">Run Greedy</button>
+          </div>
+        </div>
+
+        <!-- VISUALIZATION AREA -->
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Visualization</h2>
+          <div id="job-container" class="flex flex-wrap gap-4 my-4"></div>
+          <div id="slot-container" class="flex gap-2 justify-center my-6"></div>
+          <p id="profit-display" class="text-center font-bold mt-2"></p>
+        </div>
+
+        <!-- RESULTS -->
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Results</h2>
+          <div class="divide-y divide-primary/20 rounded-lg border border-primary/20 p-4">
+            <div class="flex justify-between py-3">
+              <p class="text-gray-600 dark:text-gray-400">Greedy Profit</p>
+              <p id="greedyProfit" class="font-bold text-gray-900 dark:text-white">$0</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+    <br>
+    <br>
+
+<!-- COMPARE SECTION -->
+<div id="compare-section" class="mt-10 pl-6 pr-4">
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+    Compare Greedy vs Global Optimum
+  </h2>
+  <p class="text-gray-600 dark:text-gray-400 mb-6">
+    This section compares the result of the <strong>Greedy algorithm</strong> (local optimum)
+    with the <strong>Global Optimum</strong> solution. Observe how the greedy choice may not always yield
+    the maximum total profit.
+  </p>
+</div>
+
+
+  <!-- Two Comparison Panels -->
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-2">
+  <!-- Greedy Result -->
+  <div class="p-3 rounded-lg border border-primary/10 bg-background-light/60 dark:bg-background-dark/60 shadow-sm">
+    <h3 class="font-bold text-lg mb-2 text-green-500">Greedy Approach</h3>
+    <div id="greedy-compare-container" class="flex gap-2 justify-center min-h-[80px] p-2"></div>
+    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+      Profit: <span id="greedyProfitCompare" class="font-bold">$0</span>
+    </p>
+  </div>
+
+  <!-- Global Result -->
+  <div class="p-3 rounded-lg border border-blue-400/20 bg-background-light/60 dark:bg-background-dark/60 shadow-sm">
+    <h3 class="font-bold text-lg mb-2 text-blue-400">Global Optimum</h3>
+    <div id="global-compare-container" class="flex gap-2 justify-center min-h-[80px] p-2"></div>
+    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+      Profit: <span id="globalProfitCompare" class="font-bold">$0</span>
+    </p>
+  </div>
+</div>
+
+  <!-- Buttons -->
+  <div class="flex gap-4 justify-center mt-6">
+    <button onclick="showGreedyComparison()" class="bg-green-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">
+      Show Greedy
+    </button>
+    <button onclick="showGlobalComparison()" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+      Show Global Optimum
+    </button>
+  </div>
+
+  <p class="mt-6 text-gray-600 dark:text-gray-400 text-center max-w-2xl mx-auto">
+    The Greedy algorithm schedules the highest-profit jobs first, while the Global Optimum explores all combinations.
+    The difference in profit shows how local choices can differ from the truly optimal solution.
+  </p>
+</div>
+
+    <!-- FOOTER -->
+    <footer class="sticky bottom-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-t border-primary/20">
+      <nav class="container mx-auto px-4">
+        <div class="flex justify-around h-16">
+         <a onclick="goHome()" class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 cursor-pointer">
+  <span class="material-symbols-outlined">home</span>
+  <span class="text-xs font-medium">Home</span>
+</a>
+
+          <a class="flex flex-col items-center justify-center gap-1 text-primary" href="#">
+            <span class="material-symbols-outlined">bar_chart</span>
+            <span class="text-xs font-medium">Visualize</span>
+          </a>
+         <a href="#compare-section" class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 hover:text-primary transition">
+  <span class="material-symbols-outlined">compare_arrows</span>
+  <span class="text-xs font-medium">Compare</span>
+</a>
+
+        </div>
+      </nav>
+    </footer>
+  </div>

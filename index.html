@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Sequencing Visualizer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#20df6c",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex flex-col min-h-screen">
+<header class="p-4">
+<h1 class="text-3xl font-bold text-center text-background-dark dark:text-background-light">Job Sequencing</h1>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center p-4 text-center">
+<div class="max-w-md w-full">
+<div class="mb-8">
+<h2 class="text-4xl font-bold text-background-dark dark:text-background-light mb-2">Welcome to the Job Sequencing Visualizer</h2>
+<p class="text-base text-background-dark/70 dark:text-background-light/70">
+                        Explore how greedy algorithms work by visualizing job sequencing. Compare local and global choices to optimize your scheduling.
+                    </p>
+                    <br>
+                    <br>
+    <div class="bg-[#fff7dd] text-[#1a1a1a] inline-block px-6 py-4 rounded-2xl shadow-md mb-8 border border-primary/40">
+      <p class="text-lg font-semibold leading-relaxed">
+        <span class="font-bold">Submitted by</span><br>
+        Name – <span class="font-bold">Kanika Garg</span><br>
+        Roll No – <span class="font-bold">2024UCA1819</span>
+      </p>
+    </div>
+
+<div class="flex justify-center">
+<button onclick="window.location.href='job.html'" 
+        class="w-full max-w-xs h-12 px-6 rounded-lg bg-primary text-background-dark font-bold text-lg tracking-wide hover:opacity-90 transition-opacity">
+  Start Visualizing
+</button>
+
+</div>
+</div>
+</main>
+<footer class="p-4">
+</footer>
+</div>
+
+</body></html>

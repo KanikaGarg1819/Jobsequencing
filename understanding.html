@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Sequencing Algorithm Explanation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#20df6c",
+              "background-light": "#f6f8f7",
+              "background-dark": "#112117",
+            },
+            fontFamily: {
+              display: ["Space Grotesk"],
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="min-h-screen flex flex-col">
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="container mx-auto px-4 py-4">
+<div class="flex items-center">
+<button onclick="window.location.href='job.html'" 
+        class="p-2 -ml-2 text-gray-800 dark:text-gray-200">
+  <span class="material-symbols-outlined">arrow_back</span>
+</button>
+
+<h1 class="text-xl font-bold text-center flex-1 text-gray-900 dark:text-gray-100">Job Sequencing Algorithm</h1>
+<div class="w-8"></div>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-6 py-8">
+<div class="space-y-10">
+<section>
+<h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">Understanding Job Sequencing</h2>
+<p class="text-base leading-relaxed">The Job Sequencing Algorithm is a greedy algorithm used to schedule jobs in a way that maximizes profit. Each job has a deadline and a profit associated with it. The goal is to select a subset of jobs that can be completed within their deadlines, maximizing the total profit.</p>
+</section>
+<section>
+<h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">Key Concepts</h3>
+<ul class="space-y-4">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1"> check_circle </span>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-gray-100">Greedy Approach</h4>
+<p class="text-base leading-relaxed">The algorithm makes locally optimal choices at each stage with the hope of finding a global optimum. In this case, it selects jobs with the highest profit first.</p>
+</div>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1"> schedule </span>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-gray-100">Deadlines</h4>
+<p class="text-base leading-relaxed">Each job must be completed by its deadline. If a job cannot be completed within its deadline, it is not selected.</p>
+</div>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1"> savings </span>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-gray-100">Profit</h4>
+<p class="text-base leading-relaxed">Each job has a profit associated with it. The algorithm aims to maximize the total profit from the selected jobs.</p>
+</div>
+</li>
+</ul>
+</section>
+<section>
+<h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">Algorithm Steps</h3>
+<ol class="space-y-4 list-decimal list-inside pl-2">
+<li>
+<span class="font-bold">Sort Jobs:</span>
+                Sort the jobs in descending order of their profits.
+              </li>
+<li>
+<span class="font-bold">Initialize:</span>
+                Create a schedule with slots for each possible deadline.
+              </li>
+<li>
+<span class="font-bold">Select Jobs:</span>
+                Iterate through the sorted jobs. For each job, find the latest available slot before its deadline. If a slot is found, schedule the job in that slot and add its profit to the total profit.
+              </li>
+<li>
+<span class="font-bold">Return:</span>
+                Return the schedule and the total profit.
+              </li>
+</ol>
+</section>
+<section>
+<h3 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">Example</h3>
+<div class="bg-background-light/50 dark:bg-background-dark/50 p-4 rounded-lg border border-primary/20">
+<p class="mb-4">Consider the following jobs:</p>
+<ul class="list-disc list-inside mb-4 space-y-1">
+<li>Job A: Deadline 2, Profit 100</li>
+<li>Job B: Deadline 1, Profit 50</li>
+<li>Job C: Deadline 2, Profit 200</li>
+</ul>
+<div class="border-t border-primary/20 pt-4 mt-4">
+<p>
+<span class="font-bold">1. Sort:</span>
+                  Jobs are sorted as C (200), A (100), B (50).
+                </p>
+<p>
+<span class="font-bold">2. Schedule:</span>
+                  - Job C is scheduled in slot 2. - Job A is scheduled in slot 1. - Job B cannot be scheduled as slot 1 is already occupied.
+                </p>
+<p class="mt-2">
+<span class="font-bold">3. Total Profit:</span>
+                  200 (Job C) + 100 (Job A) =
+                  <span class="font-bold text-primary">300</span>
+</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+  <div class="container mx-auto px-6 py-4">
+    <button 
+      onclick="goToVisualization()" 
+      class="w-full h-12 flex items-center justify-center bg-primary text-background-dark font-bold text-base rounded-lg shadow-lg hover:bg-primary/90 transition-colors duration-300">
+      Visualize Algorithm
+      <span class="material-symbols-outlined ml-2"> arrow_forward </span>
+    </button>
+  </div>
+</footer>
+</div>
+<script>
+  function goToVisualization() {
+    // Redirects to job.html in the same folder
+    window.location.href = "job.html";
+  }
+</script>
+
+</body></html>
